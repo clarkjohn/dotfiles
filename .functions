@@ -3,54 +3,165 @@
 # Archive Extraction Function
 # Extract archives - use: extract <file>
 function a_extract_archive() {
-    if [[ -f "$1" ]]; then
-        local filename=$(basename "$1")
-        local foldername="${filename%%.*}"
-        # Using a more robust way to get absolute path without perl dependency
-        # Fallback for macOS users with greadlink
-        local fullpath=$(readlink -f "$1" || greadlink -f "$1")
-        local didfolderexist=false
+    local input_path="${1-}"
+    if [[ ! -f "$input_path" ]]; then
+        echo "Error: '$input_path' is not a valid file." >&2
+        return 1
+    fi
 
-        if [[ -d "$foldername" ]]; then
-            didfolderexist=true
-            # -r prevents backslash escapes from being interpreted
-            read -p "$foldername already exists, do you want to overwrite it? (y/n) " -n 1 -r
-            echo
-            # Check for NOT 'y' or 'Y'
-            if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
-                # Return 0 for success if user decides not to overwrite
-                return 0
-            fi
-        fi
+    local start_dir
+    start_dir="$(pwd -P)" || return 1
+    local filename
+    filename="${input_path##*/}"
+    local foldername
+    case "$filename" in
+        *.tar.bz2) foldername="${filename%.tar.bz2}" ;;
+        *.tar.gz)  foldername="${filename%.tar.gz}" ;;
+        *.tar.xz)  foldername="${filename%.tar.xz}" ;;
+        *.tar.Z)   foldername="${filename%.tar.Z}" ;;
+        *.tb2|*.tbz|*.tbz2|*.taz|*.tgz|*.txz|*.tar|*.zip) foldername="${filename%.*}" ;;
+        *)
+            echo "Error: '$input_path' cannot be extracted via a_extract_archive()." >&2
+            return 1
+            ;;
+    esac
+    if [[ -z "$foldername" || "$foldername" == "." || "$foldername" == ".." ]]; then
+        echo "Error: '$input_path' does not produce a valid destination name." >&2
+        return 1
+    fi
 
-        # Check if mkdir and cd were successful before proceeding
-        if mkdir -p "$foldername" && cd "$foldername"; then
-            # Quote $1 for robustness in case statement
-            case "$1" in
-                *.tar.bz2|*.tb2|*.tbz|*.tbz2) tar xjf "$fullpath" ;;
-                *.tar.gz|*.taz|*.tgz) tar xzf "$fullpath" ;;
-                *.tar.xz|*.txz) tar Jxvf "$fullpath" ;;
-                *.tar|*.tar.Z) tar xf "$fullpath" ;;
-                *.zip) unzip "$fullpath" ;;
-                *)
-                    echo "Error: '$1' cannot be extracted via extract()."
-                    # Go back to the original directory
-                    cd ..
-                    # Only remove if we created it and it still exists
-                    if ! "$didfolderexist" && [[ -d "$foldername" ]]; then
-                        rm -r "$foldername"
-                    fi
-                    return 1
-                    ;;
-            esac
-            # Always go back to the original directory after extraction attempt
-            cd ..
-        else
-            echo "Error: Could not create or change into directory '$foldername'."
+    local input_dir input_dir_abs fullpath destination
+    if [[ "$input_path" == */* ]]; then
+        input_dir="${input_path%/*}"
+        [[ -n "$input_dir" ]] || input_dir="/"
+    else
+        input_dir="."
+    fi
+    input_dir_abs="$(CDPATH='' builtin cd -- "$input_dir" 2>/dev/null && pwd -P)" || {
+        echo "Error: Could not resolve directory for '$input_path'." >&2
+        return 1
+    }
+    if [[ "$input_dir_abs" == "/" ]]; then
+        fullpath="/$filename"
+    else
+        fullpath="$input_dir_abs/$filename"
+    fi
+    if [[ "$start_dir" == "/" ]]; then
+        destination="/$foldername"
+    else
+        destination="$start_dir/$foldername"
+    fi
+
+    local destination_exists=false
+    if [[ -e "$destination" || -L "$destination" ]]; then
+        if [[ -L "$destination" || ! -d "$destination" ]]; then
+            echo "Error: Destination '$destination' exists and is not a directory." >&2
             return 1
         fi
-    else
-        echo "Error: '$1' is not a valid file."
+        destination_exists=true
+        # -r prevents backslash escapes from being interpreted
+        read -p "$foldername already exists, do you want to overwrite it? (y/n) " -n 1 -r
+        echo
+        if [[ ! "$REPLY" =~ ^[Yy]$ ]]; then
+            return 0
+        fi
+    fi
+
+    local cleanup_cmd=(rm -r)
+    if command -v trash &>/dev/null; then
+        cleanup_cmd=(trash)
+    fi
+
+    local staging new_dir old_dir
+    staging="$(mktemp -d "${start_dir%/}/.extract.XXXXXX")" || {
+        echo "Error: Could not create extraction staging directory." >&2
+        return 1
+    }
+    new_dir="$staging/new"
+    old_dir="$staging/old"
+    if ! mkdir "$new_dir"; then
+        echo "Error: Could not create extraction directory '$new_dir'." >&2
+        if ! rm -rf "$staging"; then
+            echo "Error: Could not remove staging directory '$staging'." >&2
+        fi
+        return 1
+    fi
+
+    echo "Extracting '$input_path'..."
+    if ! (
+        builtin cd -- "$new_dir" || exit 1
+        case "$filename" in
+            *.tar.bz2|*.tb2|*.tbz|*.tbz2) tar xjf "$fullpath" ;;
+            *.tar.gz|*.taz|*.tgz) tar xzf "$fullpath" ;;
+            *.tar.xz|*.txz) tar xJf "$fullpath" ;;
+            *.tar|*.tar.Z) tar xf "$fullpath" ;;
+            *.zip) unzip "$fullpath" ;;
+        esac
+    ); then
+        echo "Error: Extraction failed for '$input_path'." >&2
+        if ! rm -rf "$staging"; then
+            echo "Error: Could not remove staging directory '$staging'." >&2
+        fi
+        return 1
+    fi
+
+    local moved_old=false
+    if [[ "$destination_exists" == true ]]; then
+        if [[ -L "$destination" || ! -d "$destination" ]]; then
+            echo "Error: Destination '$destination' changed during extraction." >&2
+            if ! rm -rf "$staging"; then
+                echo "Error: Could not remove staging directory '$staging'." >&2
+            fi
+            return 1
+        fi
+        if ! mv "$destination" "$old_dir"; then
+            echo "Error: Could not move existing destination '$destination' into staging." >&2
+            if [[ -e "$old_dir" || -L "$old_dir" ]]; then
+                if mv "$old_dir" "$destination"; then
+                    moved_old=false
+                else
+                    echo "Error: Could not restore the existing destination; backup preserved at '$old_dir'." >&2
+                    return 1
+                fi
+            fi
+            if ! rm -rf "$staging"; then
+                echo "Error: Could not remove staging directory '$staging'." >&2
+            fi
+            return 1
+        fi
+        moved_old=true
+    elif [[ -e "$destination" || -L "$destination" ]]; then
+        echo "Error: Destination '$destination' appeared during extraction." >&2
+        if ! rm -rf "$staging"; then
+            echo "Error: Could not remove staging directory '$staging'." >&2
+        fi
+        return 1
+    fi
+
+    if ! mv "$new_dir" "$destination"; then
+        echo "Error: Could not publish extracted directory to '$destination'." >&2
+        if [[ "$moved_old" == true ]]; then
+            if [[ -e "$destination" || -L "$destination" ]]; then
+                echo "Error: Rollback is blocked; existing destination backup preserved at '$old_dir'." >&2
+                return 1
+            fi
+            if ! mv "$old_dir" "$destination"; then
+                echo "Error: Rollback failed; existing destination backup preserved at '$old_dir'." >&2
+                return 1
+            fi
+        fi
+        if ! rm -rf "$staging"; then
+            echo "Error: Could not remove staging directory '$staging'." >&2
+        fi
+        return 1
+    fi
+
+    if [[ "$moved_old" == true ]] && ! "${cleanup_cmd[@]}" "$old_dir"; then
+        echo "Error: Extraction succeeded, but the previous destination remains at '$old_dir'." >&2
+        return 1
+    fi
+    if ! rm -rf "$staging"; then
+        echo "Error: Extraction succeeded, but could not remove staging directory '$staging'." >&2
         return 1
     fi
 }
@@ -60,54 +171,75 @@ function a_extract_archive() {
 # Temporary save all work in a temp commit
 function g_wip() {
     git status -s --long
-    git add .
-    git commit -a -m "WIP: $*"
+    git add -A || return $?
+    git commit -m "WIP: $*" || return $?
     git status -s --long
-    return 0
 }
 
-# Save current work in a backup branch then do a HARD reset to HEAD
+# Save current work in a backup branch then do a HARD reset to upstream
 # Based on http://stackoverflow.com/questions/1628088/how-to-reset-my-my-local-repository-to-be-just-like-the-remote-repository-head
 function g_reset_to_origin_remove_all_commits() {
+    local repo_root
+    repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || {
+        echo "Not inside a Git repository." >&2
+        return 1
+    }
+
     local timestamp
     timestamp=$(date "+%Y-%m-%d-%H_%M_%S")
     local branchname
-    branchname=$(git rev-parse --symbolic-full-name --abbrev-ref HEAD)
+    branchname=$(git rev-parse --symbolic-full-name --abbrev-ref HEAD) || return 1
+    local upstream_ref
+    upstream_ref=$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null || true)
+    if [[ -z "${upstream_ref}" ]]; then
+        upstream_ref="origin/${branchname}"
+    fi
+    local upstream_remote
+    upstream_remote="${upstream_ref%%/*}"
     local last_non_merge_commit
-    last_non_merge_commit=$(git log --no-merges --format=%B -n 1)
+    last_non_merge_commit=$(git log --no-merges --format=%B -n 1 2>/dev/null || true)
 
-    read -p "Backup any changes including untracked files then reset branch $branchname to origin [Y(es backup and reset), N(o just reset)]? " -n 1 -r
+    read -p "Backup any changes including untracked files then reset branch $branchname to $upstream_ref [Y(es backup and reset), N(o just reset)]? " -n 1 -r
     echo
 
     if [[ "$REPLY" =~ ^[Yy]$ ]]; then
-        echo "About to auto-commit any changes, including untracked files:"
-        git status -s --long
-        git add .
-        echo ""
-        echo "Autocommit files..."
-        git commit -a -m "auto commit was at: $last_non_merge_commit"
+        local status_output
+        status_output=$(git status --porcelain --untracked-files=all) || {
+            echo "Could not inspect the working tree status." >&2
+            return 1
+        }
+        if [[ -n "$status_output" ]]; then
+            echo "About to auto-commit any changes, including untracked files:"
+            git status --long --untracked-files=all || return 1
+            git add -A || return 1
+            echo ""
+            echo "Autocommit files..."
+            git commit -m "auto commit was at: $last_non_merge_commit" || return 1
+        fi
         echo "Creating backup auto-save branch: auto-save-$branchname-at-$timestamp"
-        git branch "auto-save-$branchname-at-$timestamp"
-        echo "Resetting to origin/$branchname..."
-        # Always fetch before resetting to ensure origin is up-to-date
-        git fetch origin
-        git reset --hard "origin/$branchname"
-        echo "Removing untracked files..."
-        git clean -d -f
-    elif [[ "$REPLY" =~ ^[Nn]$ ]]; then
-        echo "Resetting to origin/$branchname..."
-        # Always fetch before resetting
-        git fetch origin
-        git reset --hard "origin/$branchname"
-        echo "Removing untracked files..."
-        git clean -d -f
-    else
+        git branch "auto-save-$branchname-at-$timestamp" || return 1
+        local remaining_status
+        remaining_status=$(git status --porcelain --untracked-files=all) || {
+            echo "Could not verify the working tree status after backup." >&2
+            return 1
+        }
+        if [[ -n "$remaining_status" ]]; then
+            echo "Working tree still has changes after backup; refusing to reset." >&2
+            return 1
+        fi
+    elif [[ ! "$REPLY" =~ ^[Nn]$ ]]; then
         echo "Cancelled."
         # Indicate that the operation was cancelled
         return 1
     fi
-    # Indicate success
-    return 0
+
+    echo "Resetting to $upstream_ref..."
+    git fetch "$upstream_remote" || return 1
+    git reset --hard "$upstream_ref" || return 1
+    if [[ "$REPLY" =~ ^[Nn]$ ]]; then
+        echo "Removing untracked files..."
+        git -C "$repo_root" clean -d -f || return 1
+    fi
 }
 
 # Show all the names (CNs and SANs) listed in the SSL certificate
@@ -134,8 +266,8 @@ function a_getcertnames() {
             | openssl x509 -text -certopt "no_header,no_serial,no_version,no_signame,no_validity,no_issuer,no_pubkey,no_sigdump,no_aux")
         echo "Common Name:"
         echo "" # newline
-        # More robust CN extraction
-        echo "${certText}" | grep "Subject:" | sed -e "s/^.*CN=//; s/\/.*$//"
+        # More robust CN extraction (handles both OpenSSL 1.0 '/CN=...' and 1.1+/3.x 'CN = ...')
+        echo "${certText}" | grep "Subject:" | sed -E 's/^.*CN[[:space:]]*=[[:space:]]*//; s/[,/].*$//'
         echo "" # newline
         echo "Subject Alternative Name(s):"
         echo "" # newline

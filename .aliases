@@ -6,9 +6,103 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias .....="cd ../../../.."
 
-# Custom script aliases
-alias ws="$HOME/bin/ws.sh"
-alias w="ws"
+# AI agent shortcuts
+alias cc='claude --dangerously-skip-permissions'
+alias cx='codex --dangerously-bypass-approvals-and-sandbox'
+alias oc='opencode'
+alias ag='agy --dangerously-skip-permissions'
+alias agr='ag --continue'
+
+# Print one compact usage row for a CodexBar provider.
+function __usage_row() {
+    local provider="${1}"
+    local row
+
+    # Antigravity lists its Gemini limits under extraRateWindows.
+    row="$(codexbar usage --provider "${provider}" --json-only 2>/dev/null | jq -r '
+        def left: "\(100 - .usedPercent | round)%";
+        def seconds_until: [(sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) - now, 0] | max | floor;
+        def seconds_left: .resetsAt | seconds_until;
+        def duration:
+            if . >= 86400 then "\(. / 86400 | floor)d \(. % 86400 / 3600 | floor)h"
+            else "\(. / 3600 | floor)h \(. % 3600 / 60 | floor)m" end;
+        def reset:
+            if .resetsAt then seconds_left | duration else "-" end;
+        # Percent used minus percent of the window elapsed.
+        def pace:
+            if .resetsAt and (.windowMinutes // 0) > 0 then
+                (.usedPercent - 100 * (1 - seconds_left / (.windowMinutes * 60)) | round)
+                | if . > 0 then "\(.)% deficit" else "\(-.)% reserve" end
+            else "-" end;
+        def window($minutes): map(select(.windowMinutes == $minutes)) | first;
+        def cells: if . then left, reset else "-", "-" end;
+        # Available limit-reset credits and when the next one expires.
+        def credit_resets:
+            if . then
+                ([.credits[]? | select(.status == "available") | .expires_at // empty] | min) as $expiry
+                | "\(.availableCount // 0)" + if $expiry then " (exp \($expiry | seconds_until | duration))" else "" end
+            else "-" end;
+        .[0].usage // empty
+        | (.codexResetCredits | credit_resets) as $credit_resets
+        | [(.extraRateWindows // [] | .[] | select(.title | startswith("Gemini")) | .window), .primary, .secondary]
+        | map(select(. != null))
+        | [(window(300) | cells), (window(10080) | cells, if . then pace else "-" end), $credit_resets] | join("|")
+    ' 2>/dev/null)"
+
+    local session session_reset week week_reset week_pace credit_resets
+    IFS='|' read -r session session_reset week week_reset week_pace credit_resets <<<"${row:-unavailable}"
+    printf '%-12s %-8s %-7s %-10s %-7s %-12s %s\n' "${provider}" "${session}" "${session_reset}" \
+        "${week}" "${week_reset}" "${week_pace}" "${credit_resets}"
+}
+
+# Compact Codex, Claude, Antigravity and OpenCode usage (requires jq).
+function usage() {
+    # Run in a subshell so EXIT trap cleans up tmp_dir on Ctrl-C without
+    # modifying the interactive shell's traps, and hides job-control messages.
+    (
+        local tmp_dir
+        tmp_dir="$(mktemp -d)" || exit 1
+        trap 'command rm -rf "${tmp_dir}"' EXIT
+
+        for provider in codex claude antigravity; do
+            __usage_row "${provider}" >"${tmp_dir}/${provider}" &
+        done
+        opencode stats --days 7 --tools 1 >"${tmp_dir}/opencode" 2>/dev/null &
+        wait
+
+        local cost
+        cost="$(awk '/Total Cost/ { for (i = 1; i <= NF; i++) if ($i ~ /^\$/) print $i }' "${tmp_dir}/opencode")"
+
+        # Color the weekly pace only when printing to a terminal.
+        local red="" green="" reset=""
+        if [[ -t 1 ]]; then
+            red=$'\033[31m' green=$'\033[32m' reset=$'\033[0m'
+        fi
+
+        printf '%-12s %-8s %-7s %-10s %-7s %-12s %s\n' "TOOL" "5H LEFT" "RESETS" "WEEK LEFT" "RESETS" "WEEK PACE" "CREDIT RESETS"
+        command cat "${tmp_dir}/codex" "${tmp_dir}/claude" "${tmp_dir}/antigravity" |
+            sed -E "s/[0-9]+% deficit/${red}&${reset}/; s/[0-9]+% reserve/${green}&${reset}/"
+        cost="${cost:+${cost} total cost, last 7 days}"
+        printf '%-12s %s\n' "opencode" "${cost:-unavailable}"
+    )
+}
+
+# Full Codex, Claude, OpenCode and Antigravity usage.
+function usage_full() {
+    local provider
+
+    for provider in codex claude opencode antigravity; do
+        if [[ "${provider}" == "opencode" && "$(uname -s)" != "Darwin" ]]; then
+            # CodexBar reads OpenCode usage on macOS only; show local stats instead.
+            echo "== OpenCode (local, last 7 days) =="
+            opencode stats --days 7 --tools 1
+        else
+            codexbar usage --provider "${provider}"
+        fi
+
+        echo
+    done
+}
 
 # History
 alias h="history"
@@ -16,60 +110,187 @@ alias h="history"
 # eza (modern ls replacement) aliases
 # Using 'eza' for better file listing with various sorting and display options.
 # Install 'eza' if you haven't: `brew install eza` on macOS, or check your distro's package manager.
-alias l="eza --classify=auto --color=auto --group-directories-first --sort=extension --all"
-alias ls="eza --long --classify=auto --color=auto --group-directories-first --sort=modified --all --git"
-alias ld="eza --only-dirs --sort=name --all"
-alias lf="eza --only-files --sort=name --all"
+alias l="eza --classify=auto --color=auto --group-directories-first --sort=extension --all --hyperlink"
+alias ls="eza --long --classify=auto --color=auto --group-directories-first --sort=modified --all --git --hyperlink"
+alias la="eza --long --classify=auto --color=auto --group-directories-first --sort=modified --all --git --hyperlink --absolute"
+alias ld="eza --only-dirs --sort=name --all --hyperlink"
+alias lf="eza --only-files --sort=name --all --hyperlink"
 alias ls_files_size="ls --sort=size"
 alias ls_total_size_sub_folders="ls --total-size --sort=size"
 alias lg="l --git-repos --git"
 
 # Tree view aliases (requires eza)
 alias lt="lt_2"
-alias lt_2="eza --classify=auto --tree --level=2 --group-directories-first --sort=name --all"
-alias lt_3="eza --classify=auto --tree --level=3 --group-directories-first --sort=name --all"
+alias lt_2="eza --classify=auto --tree --level=2 --group-directories-first --sort=name --all --hyperlink"
+alias lt_3="eza --classify=auto --tree --level=3 --group-directories-first --sort=name --all --hyperlink"
 
-# bat (modern cat replacement)
+# cat / bat shortcuts
 # Install 'bat' if you haven't: `brew install bat` on macOS, or check your distro's package manager.
-alias c="bat --paging=never --style=auto"
+alias c="cat"
+alias b="bat --paging=never --style=auto"
 
 # --- Custom Functions ---
 
 # Override cd to list directory contents after changing
 function cd() {
-    builtin cd "$@" && l
+    builtin cd "$@" || return
+    if command -v eza &>/dev/null; then
+        l
+    else
+        command ls -A
+    fi
 }
 
 # Fast directory navigation (rupa/z)
 # Ensure z.sh is executable and in your PATH or sourced correctly.
 # Install 'z' if you haven't: `brew install z`
 if [ -f "$HOME/bin/z.sh" ]; then
+    # shellcheck source=/dev/null
     source "$HOME/bin/z.sh"
 fi
 
-# SCP and SSH aliases to skip banners and use preferred options
-alias ssh="ssh -q -o StrictHostKeyChecking=no"
-alias s="ssh" # Use 's user@host' directly
-alias scp="scp -q"
+# Sublime opener
+function s() {
+    if command -v subl &>/dev/null; then
+        subl "$@"
+    elif command -v sublime_text &>/dev/null; then
+        sublime_text "$@"
+    elif [[ "${OSTYPE:-}" == darwin* ]]; then
+        open -a "Sublime Text" "$@"
+    else
+        echo "s: Sublime launcher not found" >&2
+        return 127
+    fi
+}
+
+function scp_quiet() {
+    command scp -q "$@"
+}
+
+alias scp="scp_quiet"
 
 # Force verbose output for common commands
 alias mv="mv -v"
 alias rm="rm -i -v" # -i for interactive confirmation
 alias cp="cp -v"
 
-# File size (macOS/BSD specific stat command)
-# On Linux, you might use 'du -sh' or 'stat -c %s'
-alias fs="stat -f %z" # Gets the size in bytes
+# File size in bytes on macOS or Linux
+function fs() {
+    if stat -f %z / &>/dev/null; then
+        command stat -f %z "$@"
+    else
+        command stat -c %s "$@"
+    fi
+}
 
 # Maven aliases
-# Ensure mvn-color.sh is in your $HOME/bin and executable.
-alias mvn="$HOME/bin/mvn-color.sh"
+# Use mvn-color.sh when present in $HOME/bin; otherwise fall back to standard mvn.
+if [[ -x "$HOME/bin/mvn-color.sh" ]]; then
+    alias mvn='$HOME/bin/mvn-color.sh'
+fi
 alias m="mvn"
 alias mq="echo 'Quick Maven - SKIPPING UNIT TESTS and enabling offline mode' && mvn -o -Dmaven.test.skip=true -DskipTests -Dlicense.skip=true"
 
 # tmux aliases
 alias t="tmux attach || tmux new-session" # Attach to existing session or create new
 alias t_sync_panes="tmux setw synchronize-panes"
+
+# Shared by ghb/gho/ghu: resolve the branch arg (or current branch) and
+# print it, or error if neither gives one.
+function __current_or_given_branch() {
+    local branch="${1:-$(git branch --show-current)}"
+
+    if [[ -z "${branch}" ]]; then
+        echo "Not on a branch." >&2
+        return 1
+    fi
+
+    printf '%s\n' "${branch}"
+}
+
+# Open the current or given branch on GitHub.
+function ghb() {
+    local branch
+    branch="$(__current_or_given_branch "${1:-}")" || return 1
+
+    gh browse -- "branch/${branch}"
+}
+
+function __github_repo_slug_from_remote() {
+    local remote_name="${1}"
+    local remote_url
+    remote_url="$(git remote get-url "${remote_name}" 2>/dev/null)" || return 1
+
+    case "${remote_url}" in
+        git@github.com:*)
+            remote_url="${remote_url#git@github.com:}"
+            ;;
+        ssh://git@github.com/*)
+            remote_url="${remote_url#ssh://git@github.com/}"
+            ;;
+        https://github.com/*)
+            remote_url="${remote_url#https://github.com/}"
+            ;;
+        http://github.com/*)
+            remote_url="${remote_url#http://github.com/}"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+
+    printf '%s\n' "${remote_url%.git}"
+}
+
+function gho() {
+    local branch="${1:-}"
+    local repo_slug
+
+    repo_slug="$(__github_repo_slug_from_remote origin)" || {
+        echo "origin is not a GitHub remote." >&2
+        return 1
+    }
+
+    branch="$(__current_or_given_branch "${branch}")" || return 1
+
+    gh browse --repo "${repo_slug}" -- "branch/${branch}"
+}
+
+function ghu() {
+    local branch="${1:-}"
+    local repo_slug
+
+    repo_slug="$(__github_repo_slug_from_remote upstream)" || {
+        echo "upstream is not a GitHub remote." >&2
+        return 1
+    }
+
+    branch="$(__current_or_given_branch "${branch}")" || return 1
+
+    gh browse --repo "${repo_slug}" -- "branch/${branch}"
+}
+
+# Interactive ripgrep with clickable file paths in OSC-8-capable terminals.
+function rg() {
+    local arg
+
+    if [[ ! -t 1 ]]; then
+        command rg "$@"
+        return
+    fi
+
+    for arg in "$@"; do
+        case "${arg}" in
+            --json|--files|--type-list)
+                command rg "$@"
+                return
+                ;;
+        esac
+    done
+
+    # Limit line length here, not in .ripgreprc, so piped output stays complete.
+    command rg --color=always --hyperlink-format=file --max-columns=150 -H "$@"
+}
 
 # ripgrep (rg) with delta for diff viewing
 # Requires 'ripgrep' and 'delta'.
@@ -85,41 +306,93 @@ function rg_delta() {
 
 # --- System & Utility Aliases ---
 
-# Enable aliases to be sudo’ed (important for functions like 'sudo rm')
+# Enable aliases to be sudo’ed (important for aliases like 'sudo rm')
 alias sudo="sudo "
 
-# Update all macOS software, Homebrew, and npm packages
-alias update_all="sudo softwareupdate -i -a && brew update && brew upgrade && brew cleanup && npm install -g npm && npm update -g"
+# Update OS packages plus common package managers when present
+function update_all() {
+    if [[ "$(uname -s)" == "Darwin" ]] && command -v softwareupdate &>/dev/null; then
+        sudo softwareupdate -i -a
+    fi
+
+    if command -v brew &>/dev/null; then
+        brew update && brew upgrade && brew cleanup
+    fi
+
+    if command -v npm &>/dev/null; then
+        npm install -g npm && npm update -g
+    fi
+}
 
 # IP addresses
 alias what_is_ip="dig +short myip.opendns.com @resolver1.opendns.com"
-alias what_is_ip_local="ipconfig getifaddr en0" # macOS specific
-alias ips="ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'"
+
+function what_is_ip_local() {
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        ipconfig getifaddr en0
+    else
+        hostname -I 2>/dev/null | awk '{ print $1 }'
+    fi
+}
+
+function ips() {
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        ifconfig -a | grep -o 'inet6\? \(addr:\)\?\s\?\(\(\([0-9]\+\.\)\{3\}[0-9]\+\)\|[a-fA-F0-9:]\+\)' | awk '{ sub(/inet6? (addr:)? ?/, ""); print }'
+    else
+        ip -brief address show
+    fi
+}
 
 # macOS specific cleanup aliases
-alias cleanup_macos_launch_services="lsregister -kill -r -domain local -domain system -domain user && killall Finder"
-alias cleanup_macos_ds_files="find . -type f -name '*.DS_Store' -delete -print" # -print to show deleted files
+function cleanup_macos_launch_services() {
+    if [[ "$(uname -s)" != "Darwin" ]]; then
+        echo "cleanup_macos_launch_services is macOS-only." >&2
+        return 1
+    fi
+
+    local lsregister_path="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+
+    if [[ ! -x "${lsregister_path}" ]]; then
+        echo "cleanup_macos_launch_services: lsregister not found." >&2
+        return 127
+    fi
+
+    "${lsregister_path}" -r -domain local -domain system -domain user && killall Finder
+}
+
+function cleanup_macos_ds_files() {
+    if [[ "$(uname -s)" != "Darwin" ]]; then
+        echo "cleanup_macos_ds_files is macOS-only." >&2
+        return 1
+    fi
+
+    find . -type f -name '*.DS_Store' -delete -print
+}
 
 # Reload the shell (i.e., invoke as a login shell)
-alias reload="exec ${SHELL} -l"
+alias reload='exec "${SHELL}" -l'
 
 # Print each PATH entry on a separate line
-alias paths='echo -e ${PATH//:/\\n}'
+function paths() {
+    printf '%s\n' "${PATH//:/$'\n'}"
+}
 
 # --- Git Aliases & Functions ---
 
 # Dotfiles management using a bare Git repository
 # Ensure you have initialized your bare repo as described in the Atlassian link.
 function dotfiles() {
-    /usr/bin/git --git-dir="$HOME"/.cfg/ --work-tree="$HOME" "$@"
+    command git --git-dir="$HOME"/.cfg/ --work-tree="$HOME" "$@"
 }
 
 # Go to the Git repository root
 alias gr="git rev-parse --show-toplevel &>/dev/null && cd \"\$(git rev-parse --show-toplevel)\""
 
-# Checkout main or master branch dynamically
-alias git_main_or_master="git branch --format '%(refname:short)' --sort=-committerdate --list master main | head -n1"
-alias main="git checkout \"\$(git_main_or_master)\""
+# Checkout main or master branch dynamically.
+# Uses the `mainormaster` git alias in .gitconfig (also used by
+# diff-commitsfrommain there) instead of duplicating its branch-detection
+# logic here.
+alias main="git checkout \"\$(git mainormaster)\""
 alias master="main" # Alias master to main for consistency
 
 # Wrapper for git command to show red error message on failure

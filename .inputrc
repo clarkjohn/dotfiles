@@ -19,21 +19,12 @@ set colored-completion-prefix on
 # If set to 'on', Readline displays possible completions using different colors to indicate their file type. The color definitions are taken from the value of the LS_COLORS environment variable. The default is 'off'.
 set colored-stats on
 
-# Use the text that has already been typed as the prefix for searching through
-# commands (basically more intelligent Up/Down behavior)
-# These two lines are DUPLICATED in bash_profile also......
-"\e[A": history-search-backward
-"\e[B": history-search-forward
-
 # macOS Option + Left/Right arrow keys to move the cursor wordwise
 "\e\e[C": forward-word
 "\e\e[D": backward-word
 
 # Do not autocomplete hidden files unless the pattern explicitly begins with a dot
 set match-hidden-files off
-
-# Show all autocomplete results at once
-set page-completions off
 
 # If there are more than 200 possible completions for a word, ask to show them all
 set completion-query-items 200
@@ -53,5 +44,5 @@ set input-meta on
 set output-meta on
 set convert-meta off
 
-# Use Alt/Meta + Delete to delete the preceding word
+# Use Alt/Meta + Delete to delete the following word
 "\e[3;3~": kill-word

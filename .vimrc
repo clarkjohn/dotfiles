@@ -5,10 +5,15 @@ set nocompatible
 " syntax highlighting
 set background=dark
 syntax on
-colorscheme molotov
+silent! colorscheme molotov
 set t_Co=256
 
-" local directories
+" local directories (create if missing so backups/undo work on fresh machines)
+for s:dir in ['~/.vim/backups', '~/.vim/swaps', '~/.vim/undo']
+  if !isdirectory(expand(s:dir))
+    call mkdir(expand(s:dir), 'p', 0700)
+  endif
+endfor
 set backupdir=~/.vim/backups
 set directory=~/.vim/swaps
 if version >= 703
@@ -50,9 +55,7 @@ if version >= 703
 endif
 set noerrorbells " Disable error bells
 set nojoinspaces " Only insert single space after a '.', '?' and '!' with a join command
-set noshowmode " Don't show the current mode (airline.vim takes care of us)
 set nostartofline " Don't reset cursor to start of line when moving around
-set nowrap " Do not wrap lines
 "set nu " Enable line numbers
 set ofu=syntaxcomplete#Complete " Set omni-completion method
 if version > 703
@@ -157,7 +160,7 @@ nnoremap <C-L> <C-W><C-L>
 nnoremap <C-H> <C-W><C-H>
 
 " refresh file
-nnoremap <leader>r edit
+nnoremap <leader>r :edit<CR>
 
 " toggle line numbers
 nnoremap <leader>l :set invnumber<CR>
@@ -166,7 +169,7 @@ nnoremap <leader>l :set invnumber<CR>
 nnoremap <leader>fc gg=G
 
 " format json
-nnoremap <leader>fj :%!python -m json.tool<cr>
+nnoremap <leader>fj :%!python3 -m json.tool<cr>
 
 " format whitespaces away
 nnoremap <leader>fw :%s/\s\+$//<cr>:let @/=''<CR>
@@ -282,36 +285,32 @@ augroup END
 " speed up large logs
 " https://stackoverflow.com/questions/4775605/vim-syntax-highlight-improve-performance
 " http://vim.wikia.com/wiki/Speed_up_Syntax_Highlighting
-autocmd FileType logfile set synmaxcol=250
-autocmd FileType logfile syntax sync minlines=300 maxlines=300
-autocmd FileType logfile set nocursorcolumn
-autocmd FileType logfile set nocursorline
-autocmd FileType logfile set nowrap
-autocmd FileType logfile set noswapfile
-autocmd FileType logfile set buftype=nowrite
-autocmd FileType logfile set bufhidden=unload
-autocmd FileType logfile set undolevels=-1
-autocmd FileType logfile set synmaxcol=300
-autocmd FileType logfile set re=1
-autocmd FileType logfile set ro
+augroup logfile_settings
+  autocmd!
+  autocmd FileType logfile setlocal synmaxcol=300
+  autocmd FileType logfile syntax sync minlines=300 maxlines=300
+  autocmd FileType logfile setlocal nocursorcolumn
+  autocmd FileType logfile setlocal nocursorline
+  autocmd FileType logfile setlocal nowrap
+  autocmd FileType logfile setlocal noswapfile
+  autocmd FileType logfile setlocal buftype=nowrite
+  autocmd FileType logfile setlocal bufhidden=unload
+  autocmd FileType logfile setlocal undolevels=-1
+  autocmd FileType logfile setlocal re=1
+  autocmd FileType logfile setlocal readonly
+augroup END
 
 " === vim-airline
-augroup airline_config
-  autocmd!
-  let g:airline_enable_syntastic = 1
-  let g:airline#extensions#tabline#buffer_nr_format = '%s '
-  let g:airline#extensions#tabline#buffer_nr_show = 1
-  let g:airline#extensions#tabline#enabled = 1
-  let g:airline#extensions#tabline#fnamecollapse = 0
-  let g:airline#extensions#tabline#fnamemod = ':t'
-  let g:airline_theme='lucius'
-augroup END
+let g:airline_enable_syntastic = 1
+let g:airline#extensions#tabline#buffer_nr_format = '%s '
+let g:airline#extensions#tabline#buffer_nr_show = 1
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#fnamecollapse = 0
+let g:airline#extensions#tabline#fnamemod = ':t'
+let g:airline_theme='lucius'
 
 " === vim-syntastic
-augroup synstastic_config
-  autocmd!
-  let g:syntastic_always_populate_loc_list = 1
-  let g:syntastic_auto_loc_list = 1
-  let g:syntastic_check_on_open = 1
-  let g:syntastic_check_on_wq = 0
-augroup END
+let g:syntastic_always_populate_loc_list = 1
+let g:syntastic_auto_loc_list = 1
+let g:syntastic_check_on_open = 1
+let g:syntastic_check_on_wq = 0

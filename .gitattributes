@@ -1,10 +1,20 @@
-# required due to windows adding crlf automatically
-*.bash_profile -crlf
-*.bashrc -crlf
-*.gitconfig -crlf
-*.inputrc -crlf
-*.vimrc -crlf
-*.vim -crlf
-*.functions -crlf
-*.linux -crlf
-*.sh -crlf
+# Ensure LF line endings across all platforms (including Windows checkouts)
+*.bash_profile text eol=lf
+*.bash_prompt text eol=lf
+*.bash_prompt_git text eol=lf
+*.bash_prompt_linux text eol=lf
+*.bashrc text eol=lf
+*.aliases text eol=lf
+*.exports text eol=lf
+*.functions text eol=lf
+*.history text eol=lf
+*.gitconfig text eol=lf
+*.inputrc text eol=lf
+*.ripgreprc text eol=lf
+*.tmux.conf text eol=lf
+*.vimrc text eol=lf
+*.ideavimrc text eol=lf
+*.vim text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.toml text eol=lf

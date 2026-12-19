@@ -37,7 +37,7 @@
 BLK                   38;5;68             # core
 CAPABILITY            38;5;17             # core
 CHR                   38;5;113;1          # core
-DIR                   36             # core
+DIR                   36                  # core
 DOOR                  38;5;127            # core
 EXEC                  38;5;208;1          # core
 FIFO                  38;5;126            # core
@@ -90,80 +90,81 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .rst                  38;5;184            # Markup
 .tex                  38;5;184            # Markup
 .textile              38;5;184            # Markup
-.bib                  38;5;178            # Data store # non-relational
-.json                 38;5;178            # Data store # non-relational
-.jsonc                38;5;178            # Data store # non-relational
-.json5                38;5;178            # Data store # non-relational
-.hjson                38;5;178            # Data store # non-relational
-.jsonl                38;5;178            # Data store # non-relational
-.jsonnet              38;5;178            # Data store # non-relational
-.libsonnet            38;5;142            # Data store # non-relational
-.ndjson               38;5;178            # Data store # non-relational
-.msg                  38;5;178            # Data store # non-relational
-.pgn                  38;5;178            # Data store # non-relational
-.rss                  38;5;178            # Data store # non-relational
-.xml                  38;5;178            # Data store # non-relational
-.fxml                 38;5;178            # Data store # non-relational
-.toml                 38;5;178            # Data store # non-relational
-.yaml                 38;5;178            # Data store # non-relational
-.yml                  38;5;178            # Data store # non-relational
-.RData                38;5;178            # Data store # non-relational
-.rdata                38;5;178            # Data store # non-relational
-.xsd                  38;5;178            # Data store # non-relational
-.dtd                  38;5;178            # Data store # non-relational
+.bib                  38;5;178            # Data store
+.json                 38;5;178            # Data store
+.jsonc                38;5;178            # Data store
+.json5                38;5;178            # Data store
+.hjson                38;5;178            # Data store
+.jsonl                38;5;178            # Data store
+.jsonnet              38;5;178            # Data store
+.libsonnet            38;5;142            # Data store
+.ndjson               38;5;178            # Data store
+.msg                  38;5;178            # Data store
+.pgn                  38;5;178            # Data store
+.rss                  38;5;178            # Data store
+.xml                  38;5;178            # Data store
+.fxml                 38;5;178            # Data store
+.toml                 38;5;178            # Data store
+.yaml                 38;5;178            # Data store
+.yml                  38;5;178            # Data store
+.RData                38;5;178            # Data store
+.rdata                38;5;178            # Data store
+.xsd                  38;5;178            # Data store
+.dtd                  38;5;178            # Data store
 .sgml                 38;5;178            # Data store # non-relational
 .rng                  38;5;178            # Data store # non-relational
 .rnc                  38;5;178            # Data store # non-relational
+.sexp                 38;5;178            # Data store # non-relational
 .accdb                38;5;60             # Data store # MS Access
 .accde                38;5;60             # Data store # MS Access
 .accdr                38;5;60             # Data store # MS Access
 .accdt                38;5;60             # Data store # MS Access
-.db                   38;5;60             # Data store
-.fmp12                38;5;60             # Data store
-.fp7                  38;5;60             # Data store
-.localstorage         38;5;60             # Data store
-.mdb                  38;5;60             # Data store
-.mde                  38;5;60             # Data store
+.db                   38;5;60             # Data store # SQL DB
+.fmp12                38;5;60             # Data store # Filemaker
+.fp7                  38;5;60             # Data store # Filemaker
+.localstorage         38;5;60             # Data store # Generic
+.mdb                  38;5;60             # Data store # MS Access
+.mde                  38;5;60             # Data store # MS Access
 .sqlite               38;5;60             # Data store # SQLite
-.typelib              38;5;60             # Data store
-.nc                   38;5;60             # Data store # NetCDF
-.azw                  38;5;141            # Documents # binary
-.azw3                 38;5;141            # Documents # binary
-.cbr                  38;5;141            # Documents # binary
-.cbz                  38;5;141            # Documents # binary
-.chm                  38;5;141            # Documents # binary
-.djvu                 38;5;141            # Documents # binary
-.fb2                  38;5;141            # Documents # binary
-.pdf                  38;5;141            # Documents # binary
-.PDF                  38;5;141            # Documents # binary
-.mobi                 38;5;141            # Documents # binary
-.epub                 38;5;141            # Documents # binary
-.docm                 38;5;111;4          # Documents # with macros
-.doc                  38;5;111            # Documents
-.docx                 38;5;111            # Documents
-.odb                  38;5;111            # Documents
-.odt                  38;5;111            # Documents
-.rtf                  38;5;111            # Documents
-.pages                38;5;111            # Documents
+.typelib              38;5;60             # Data store # Generic
+.nc                   38;5;60             # Data store # scientific
+.azw                  38;5;141            # Book
+.azw3                 38;5;141            # Book
+.cbr                  38;5;141            # Book
+.cbz                  38;5;141            # Book
+.chm                  38;5;141            # Book
+.djvu                 38;5;141            # Book
+.fb2                  38;5;141            # Book
+.pdf                  38;5;141            # Book
+.PDF                  38;5;141            # Book
+.mobi                 38;5;141            # Book
+.epub                 38;5;141            # Book
+.docm                 38;5;111;4          # Document
+.doc                  38;5;111            # Document
+.docx                 38;5;111            # Document
+.odb                  38;5;111            # Document
+.odt                  38;5;111            # Document
+.rtf                  38;5;111            # Document
+.pages                38;5;111            # Document
 .odp                  38;5;166            # Presentation
 .pps                  38;5;166            # Presentation
 .ppt                  38;5;166            # Presentation
 .pptx                 38;5;166            # Presentation
 .ppts                 38;5;166            # Presentation
-.pptxm                38;5;166;4          # Presentation (with macros)
-.pptsm                38;5;166;4          # Presentation (with macros)
-.prisma               38;5;222            # Prisma Schema/Config
-.csv                  38;5;78             # Spreadsheet (plain text)
-.tsv                  38;5;78             # Spreadsheet (plain text)
+.pptxm                38;5;166;4          # Presentation
+.pptsm                38;5;166;4          # Presentation
+.prisma               38;5;222            # Spreadsheet
+.csv                  38;5;78             # Spreadsheet
+.tsv                  38;5;78             # Spreadsheet
 .numbers              38;5;112            # Spreadsheet
 .ods                  38;5;112            # Spreadsheet
 .xla                  38;5;76             # Spreadsheet
 .xls                  38;5;112            # Spreadsheet
 .xlsx                 38;5;112            # Spreadsheet
-.xlsxm                38;5;112;4          # Spreadsheet (with macros)
-.xltm                 38;5;73;4           # Spreadsheet (with macros)
-.xltx                 38;5;73             # Spreadsheet (with macros)
-.key                  38;5;166            # License keys
+.xlsxm                38;5;112;4          # Spreadsheet
+.xltm                 38;5;73;4           # Spreadsheet
+.xltx                 38;5;73             # Spreadsheet
+.key                  38;5;166            # Presentation
 *config               1                   # Configs
 *cfg                  1                   # Configs
 *conf                 1                   # Configs
@@ -198,11 +199,11 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .user-ca-bundle       1                   # Configs
 .rstheme              1                   # Configs
 .epf                  1                   # Configs
-.git                  38;5;197            # Version control
-.github               38;5;197            # Version control
-.gitignore            38;5;240            # Version control
-.gitattributes        38;5;240            # Version control
-.gitmodules           38;5;240            # Version control
+.git                  38;5;197            # Configs
+.github               38;5;197            # Configs
+.gitignore            38;5;240            # Configs
+.gitattributes        38;5;240            # Configs
+.gitmodules           38;5;240            # Configs
 .awk                  38;5;172            # Code (shell)
 .bash                 38;5;172            # Code (shell)
 .bat                  38;5;172            # Code (shell)
@@ -213,61 +214,61 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .fish                 38;5;172            # Code (shell)
 .vim                  38;5;172            # Code (shell)
 .kak                  38;5;172            # Code (shell)
+.nu                   38;5;172            # Code (shell)
 .ahk                  38;5;41             # Code (interpreted) (AutoHotKey)
 .py                   38;5;41             # Code (interpreted) (Python)
 .ipynb                38;5;41             # Code (interpreted) (Python)
-.xsh                  38;5;41             # Code (interpreted) (xonsh)
-.rb                   38;5;41             # Code (interpreted) (ruby)
-.gemspec              38;5;41             # Code (interpreted) (ruby)
+.xsh                  38;5;41             # Code (interpreted) (Xonsh)
+.rb                   38;5;41             # Code (interpreted) (Ruby)
+.gemspec              38;5;41             # Code (interpreted) (Ruby)
 .pl                   38;5;208            # Code (interpreted) (Perl)
 .PL                   38;5;160            # Code (interpreted) (Perl)
 .pm                   38;5;203            # Code (interpreted) (Perl)
 .t                    38;5;114            # Code (interpreted) (Perl)
-.msql                 38;5;222            # Code (SQL)
-.mysql                38;5;222            # Code (SQL)
-.prql                 38;5;222            # Code (SQL)
-.pgsql                38;5;222            # Code (SQL)
-.sql                  38;5;222            # Code (SQL)
-.tcl                  38;5;64;1           # Code (interpreted) (Tool Command Language)
+.msql                 38;5;222            # Code (interpreted) (SQL)
+.mysql                38;5;222            # Code (interpreted) (SQL)
+.prql                 38;5;222            # Code (interpreted) (PRQL)
+.pgsql                38;5;222            # Code (interpreted) (SQL)
+.sql                  38;5;222            # Code (interpreted) (SQL)
+.tcl                  38;5;64;1           # Code (interpreted) (Tcl)
 .r                    38;5;49             # Code (interpreted) (R)
 .R                    38;5;49             # Code (interpreted) (R)
-.gs                   38;5;81             # GrADS
-.clj                  38;5;41             # Clojure
-.cljs                 38;5;41             # Clojure
-.cljc                 38;5;41             # Clojure
-.cljw                 38;5;41             # Clojure Gorilla notebook
-.scala                38;5;41             # Scala
-.sc                   38;5;41             # Scala
+.gs                   38;5;81             # Code (compiled/interpreted)
+.clj                  38;5;41             # Code (compiled/interpreted)
+.cljs                 38;5;41             # Code (compiled/interpreted)
+.cljc                 38;5;41             # Code (compiled/interpreted)
+.cljw                 38;5;41             # Code (compiled/interpreted)
+.scala                38;5;41             # Code (compiled/interpreted)
+.sc                   38;5;41             # Code (compiled/interpreted)
 .dart                 38;5;51             # Dart
 .asm                  38;5;81             # ASM
 .cl                   38;5;81             # LISP
-.ml                   38;5;81             # LISP
 .lisp                 38;5;81             # LISP
 .rkt                  38;5;81             # LISP
 .el                   38;5;81             # LISP (Emacs)
-.elc                  38;5;241            # LISP (Emacs)
-.eln                  38;5;241            # LISP (Emacs)
-.lua                  38;5;81             # Code (interpreted) (Lua)
-.moon                 38;5;81             # Code (interpreted) (Moonscript)
+.elc                  38;5;241            # Compiled ELisp
+.eln                  38;5;241            # Native Compiled ELisp
+.lua                  38;5;81             # Lua
+.moon                 38;5;81             # MoonScript
 .c                    38;5;81             # C
-.C                    38;5;81             # C
-.h                    38;5;110            # C headers
-.H                    38;5;110            # C headers
-.tcc                  38;5;110            # C headers
+.C                    38;5;81             # C++
+.h                    38;5;110            # C header
+.H                    38;5;110            # C++ header
+.tcc                  38;5;110            # C header
 .c++                  38;5;81             # C++
-.h++                  38;5;110            # C++ headers
-.hpp                  38;5;110            # C++ headers
-.hxx                  38;5;110            # C++ headers
-.ii                   38;5;110            # C++ headers
-.M                    38;5;110            # Objective C method file
-.m                    38;5;110            # Objective C method file
-.cc                   38;5;81             # Csharp
-.cs                   38;5;81             # Csharp
-.cp                   38;5;81             # Csharp
-.cpp                  38;5;81             # Csharp
-.cxx                  38;5;81             # Csharp
+.h++                  38;5;110            # C++ header
+.hpp                  38;5;110            # C++ header
+.hxx                  38;5;110            # C++ header
+.ii                   38;5;110            # C++ header
+.M                    38;5;110            # Objective-C header
+.m                    38;5;110            # Objective-C header
+.cc                   38;5;81             # C++
+.cs                   38;5;81             # C#
+.cp                   38;5;81             # C++
+.cpp                  38;5;81             # C++
+.cxx                  38;5;81             # C++
 .cr                   38;5;81             # Crystal
-.go                   38;5;81             # Golang
+.go                   38;5;81             # Go
 .f                    38;5;81             # Fortran
 .F                    38;5;81             # Fortran
 .for                  38;5;81             # Fortran
@@ -282,17 +283,21 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .F08                  38;5;81             # Fortran
 .nim                  38;5;81             # Nim
 .nimble               38;5;81             # Nim
-.s                    38;5;110            # Pascal
-.S                    38;5;110            # Pascal
-.rs                   38;5;81             # Code (compiled) (Rust)
+.s                    38;5;110            # ASM
+.S                    38;5;110            # ASM
+.rs                   38;5;81             # Rust
 .scpt                 38;5;219            # AppleScript
 .swift                38;5;219            # Swift
-.sx                   38;5;81             # SimplexNumerica
+.sx                   38;5;81             # ASM
 .vala                 38;5;81             # Vala
 .vapi                 38;5;81             # Vala
 .hi                   38;5;110            # Haskell
 .hs                   38;5;81             # Haskell
 .lhs                  38;5;81             # Haskell
+.ml                   38;5;81             # OCaml
+.mli                  38;5;110            # OCaml
+.mll                  38;5;81             # OCaml
+.mly                  38;5;81             # OCaml
 .agda                 38;5;81             # Agda
 .lagda                38;5;81             # Agda
 .lagda.tex            38;5;81             # Agda
@@ -300,53 +305,56 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .lagda.md             38;5;81             # Agda
 .agdai                38;5;110            # Agda
 .zig                  38;5;81             # Zig
-.v                    38;5;81             # V
-.rego                 38;5;178            # Code (Rego)
-.pyc                  38;5;240            # Code (Python)
-.tf                   38;5;168            # Code (Terraform)
-.tfstate              38;5;168            # Code (Terraform)
-.tfvars               38;5;168            # Code (Terraform)
-.http                 38;5;90;1           # Request (Web)
-.eml                  38;5;90;1           # Email (Web)
+.v                    38;5;81             # Verilog
+.rego                 38;5;178            # Rego
+.pyc                  38;5;240            # Bytecode
+.tf                   38;5;168            # Terraform
+.tfstate              38;5;168            # Terraform
+.tfvars               38;5;168            # Terraform
+.http                 38;5;90;1           # HTTP
+.eml                  38;5;90;1           # Mail
 .css                  38;5;105;1          # Styling (Web)
 .less                 38;5;105;1          # Styling (Web)
 .sass                 38;5;105;1          # Styling (Web)
 .scss                 38;5;105;1          # Styling (Web)
-.htm                  38;5;125;1          # Styling (Web)
+.htm                  38;5;125;1          # Markup (Web)
 .html                 38;5;125;1          # Markup (Web)
 .jhtm                 38;5;125;1          # Markup (Web)
 .mht                  38;5;125;1          # Markup (Web)
-.mustache             38;5;135;1          # Templating (Web)
-.ejs                  38;5;135;1          # Templating (Web)
-.pug                  38;5;135;1          # Templating (Web)
-.svelte               38;5;135;1          # Templating (Web)
-.vue                  38;5;135;1          # Templating (Web)
-.astro                38;5;135;1          # Templating (Web)
-.js                   38;5;074;1          # Javascript
-.jsx                  38;5;074;1          # Javascript eXtended
-.ts                   38;5;074;1          # Typescript
-.tsx                  38;5;074;1          # Typescript eXtended
-.mjs                  38;5;074;1          # ECMAScript
-.cjs                  38;5;074;1          # CommonJS
-.coffee               38;5;079;1          # Java
-.java                 38;5;079;1          # Java
-.jsm                  38;5;079;1          # Java
-.jsp                  38;5;079;1          # Java
-.php                  38;5;81             # php
-.ctp                  38;5;81             # php (CakePHP)
-.twig                 38;5;81             # php (Twig)
-.vb                   38;5;81             # VBA
-.vba                  38;5;81             # VBA
-.vbs                  38;5;81             # VBA
-*Containerfile        38;5;155            # Build process # Containers
-.containerignore      38;5;240            # Build process # Containers
+.mustache             38;5;135;1          # Markup (Web)
+.ejs                  38;5;135;1          # Markup (Web)
+.pug                  38;5;135;1          # Markup (Web)
+.svelte               38;5;135;1          # Markup (Web)
+.vue                  38;5;135;1          # Markup (Web)
+.astro                38;5;135;1          # Markup (Web)
+.js                   38;5;074;1          # Programming (Web)
+.jsx                  38;5;074;1          # Programming (Web)
+.ts                   38;5;074;1          # Programming (Web)
+.tsx                  38;5;074;1          # Programming (Web)
+.mjs                  38;5;074;1          # Programming (Web)
+.cjs                  38;5;074;1          # Programming (Web)
+.coffee               38;5;079;1          # Programming (Web)
+.java                 38;5;079;1          # Programming (JVM)
+.jsm                  38;5;079;1          # Programming (Web)
+.jsp                  38;5;079;1          # Programming (JVM)
+.php                  38;5;81             # Programming (Web)
+.ctp                  38;5;81             # Programming (Web)
+.twig                 38;5;81             # Programming (Web)
+.vb                   38;5;81             # Programming (.NET)
+.vba                  38;5;81             # Programming (.NET)
+.vbs                  38;5;81             # Programming (.NET)
+*Containerfile        38;5;155            # Build process (Containers)
+.containerignore      38;5;240            # Build process (Containers)
 *Dockerfile           38;5;155            # Build process (Docker)
 .dockerignore         38;5;240            # Build process (Docker)
+*dune                 38;5;155            # Build process (OCaml Dune)
+*dune-project         38;5;243            # Build process (OCaml Dune)
+.opam                 38;5;240            # Build process (OCaml Opam)
 *Makefile             38;5;155            # Build process (Make)
 *MANIFEST             38;5;243            # Build process (Make)
 *pm_to_blib           38;5;240            # Build process (Perl)
-.nix                  38;5;155            # Functional configuration
-.dhall                38;5;178            # Functional configuration
+.nix                  38;5;155            # Build process (Nix)
+.dhall                38;5;178            # Build process (Dhall)
 .rake                 38;5;155            # Build process (Ruby)
 .am                   38;5;242            # Build process (Automake)
 .in                   38;5;242            # Build process (Automake)
@@ -356,6 +364,16 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .old                  38;5;242            # Build process (Automake)
 .out                  38;5;242            # Build process (Automake)
 .SKIP                 38;5;244            # Build process (Automake)
+.gradle               38;5;155            # Build process (Gradle)
+*WORKSPACE            38;5;155            # Build process (Bazel)
+*BUILD                38;5;155            # Build process (Bazel)
+.bazel                38;5;155            # Build process (Bazel)
+.bazelrc              38;5;155            # Build process (Bazel)
+.bazelversion         38;5;155            # Build process (Bazel)
+.bzl                  38;5;155            # Build process (Bazel)
+*MODULE.bazel.lock    38;5;240            # Build process (Bazel)
+*Cargo.toml           38;5;155            # Build process (Cargo)
+*Cargo.lock           38;5;240            # Build process (Cargo)
 .diff                 48;5;197;38;5;232   # Patch files
 .patch                48;5;197;38;5;232;1 # Patch files
 .bmp                  38;5;97             # Graphics
@@ -379,12 +397,12 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .pxm                  38;5;97             # Graphics
 .xpm                  38;5;97             # Graphics
 .webp                 38;5;97             # Graphics
-.ai                   38;5;99             # Graphics (Vector)
-.eps                  38;5;99             # Graphics (Vector)
-.epsf                 38;5;99             # Graphics (Vector)
-.drw                  38;5;99             # Graphics (Vector)
-.ps                   38;5;99             # Graphics (Vector)
-.svg                  38;5;99             # Graphics (Vector)
+.ai                   38;5;99             # Vector graphics
+.eps                  38;5;99             # Vector graphics
+.epsf                 38;5;99             # Vector graphics
+.drw                  38;5;99             # Vector graphics
+.ps                   38;5;99             # Vector graphics
+.svg                  38;5;99             # Vector graphics
 .avi                  38;5;114            # Video
 .divx                 38;5;114            # Video
 .IFO                  38;5;114            # Video
@@ -400,42 +418,42 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .rmvb                 38;5;114            # Video
 .sample               38;5;114            # Video
 .wmv                  38;5;114            # Video
-.3g2                  38;5;115            # Video (mobile/streaming)
-.3gp                  38;5;115            # Video (mobile/streaming)
-.gp3                  38;5;115            # Video (mobile/streaming)
-.webm                 38;5;115            # Video (mobile/streaming)
-.gp4                  38;5;115            # Video (mobile/streaming)
-.asf                  38;5;115            # Video (mobile/streaming)
-.flv                  38;5;115            # Video (mobile/streaming)
-.ogv                  38;5;115            # Video (mobile/streaming)
-.f4v                  38;5;115            # Video (mobile/streaming)
+.3g2                  38;5;115            # Video
+.3gp                  38;5;115            # Video
+.gp3                  38;5;115            # Video
+.webm                 38;5;115            # Video
+.gp4                  38;5;115            # Video
+.asf                  38;5;115            # Video
+.flv                  38;5;115            # Video
+.ogv                  38;5;115            # Video
+.f4v                  38;5;115            # Video
 .VOB                  38;5;115;1          # Video (lossless)
 .vob                  38;5;115;1          # Video (lossless)
-.ass                  38;5;117            # Subtitles
-.srt                  38;5;117            # Subtitles
-.ssa                  38;5;117            # Subtitles
-.sub                  38;5;117            # Subtitles
-.sup                  38;5;117            # Subtitles
-.vtt                  38;5;117            # Subtitles
-.3ga                  38;5;137;1          # Audio (lossy)
-.S3M                  38;5;137;1          # Audio (lossy)
-.aac                  38;5;137;1          # Audio (lossy)
-.amr                  38;5;137;1          # Audio (lossy)
-.au                   38;5;137;1          # Audio (lossy)
-.caf                  38;5;137;1          # Audio (lossy)
-.dat                  38;5;137;1          # Audio (lossy)
-.dts                  38;5;137;1          # Audio (lossy)
-.fcm                  38;5;137;1          # Audio (lossy)
-.m4a                  38;5;137;1          # Audio (lossy)
-.mod                  38;5;137;1          # Audio (lossy)
-.mp3                  38;5;137;1          # Audio (lossy)
-.mp4a                 38;5;137;1          # Audio (lossy)
-.oga                  38;5;137;1          # Audio (lossy)
-.ogg                  38;5;137;1          # Audio (lossy)
-.opus                 38;5;137;1          # Audio (lossy)
-.s3m                  38;5;137;1          # Audio (lossy)
-.sid                  38;5;137;1          # Audio (lossy)
-.wma                  38;5;137;1          # Audio (lossy)
+.ass                  38;5;117            # Subtitle
+.srt                  38;5;117            # Subtitle
+.ssa                  38;5;117            # Subtitle
+.sub                  38;5;117            # Subtitle
+.sup                  38;5;117            # Subtitle
+.vtt                  38;5;117            # Subtitle
+.3ga                  38;5;137;1          # Audio
+.S3M                  38;5;137;1          # Audio
+.aac                  38;5;137;1          # Audio
+.amr                  38;5;137;1          # Audio
+.au                   38;5;137;1          # Audio
+.caf                  38;5;137;1          # Audio
+.dat                  38;5;137;1          # Audio
+.dts                  38;5;137;1          # Audio
+.fcm                  38;5;137;1          # Audio
+.m4a                  38;5;137;1          # Audio
+.mod                  38;5;137;1          # Audio
+.mp3                  38;5;137;1          # Audio
+.mp4a                 38;5;137;1          # Audio
+.oga                  38;5;137;1          # Audio
+.ogg                  38;5;137;1          # Audio
+.opus                 38;5;137;1          # Audio
+.s3m                  38;5;137;1          # Audio
+.sid                  38;5;137;1          # Audio
+.wma                  38;5;137;1          # Audio
 .ape                  38;5;136;1          # Audio (lossless)
 .aiff                 38;5;136;1          # Audio (lossless)
 .cda                  38;5;136;1          # Audio (lossless)
@@ -458,98 +476,98 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .woff2                38;5;66             # Fonts
 .PFA                  38;5;66             # Fonts
 .pfa                  38;5;66             # Fonts
-*.7z                  38;5;40             # Archives
-*.a                   38;5;40             # Archives
-*.arj                 38;5;40             # Archives
-*.br                  38;5;40             # Archives
-*.bz2                 38;5;40             # Archives
-*.cpio                38;5;40             # Archives
-*.gz                  38;5;40             # Archives
-*.lrz                 38;5;40             # Archives
-*.lz                  38;5;40             # Archives
-*.lzma                38;5;40             # Archives
-*.lzo                 38;5;40             # Archives
-*.rar                 38;5;40             # Archives
-*.s7z                 38;5;40             # Archives
-*.sz                  38;5;40             # Archives
-*.tar                 38;5;40             # Archives
-*.tbz                 38;5;40             # Archives
-*.tgz                 38;5;40             # Archives
-*.warc                38;5;40             # Archives
-*.WARC                38;5;40             # Archives
-*.xz                  38;5;40             # Archives
-*.z                   38;5;40             # Archives
-*.zip                 38;5;40             # Archives
-*.zipx                38;5;40             # Archives
-*.zoo                 38;5;40             # Archives
-*.zpaq                38;5;40             # Archives
-*.zst                 38;5;40             # Archives
-*.zstd                38;5;40             # Archives
-*.zz                  38;5;40             # Archives
-.apk                  38;5;215            # Packaged apps
-.ipa                  38;5;215            # Packaged apps
-.deb                  38;5;215            # Packaged apps
-.rpm                  38;5;215            # Packaged apps
-.jad                  38;5;215            # Packaged apps
-.jar                  38;5;215            # Packaged apps
-.ear                  38;5;215            # Packaged apps
-.war                  38;5;215            # Packaged apps
-.cab                  38;5;215            # Packaged apps
-.pak                  38;5;215            # Packaged apps
-.pk3                  38;5;215            # Packaged apps
-.vdf                  38;5;215            # Packaged apps
-.vpk                  38;5;215            # Packaged apps
-.bsp                  38;5;215            # Packaged apps
-.dmg                  38;5;215            # Packaged apps
-.crx                  38;5;215            # Packaged apps # Google Chrome extension
-.xpi                  38;5;215            # Packaged apps # Mozilla Firefox extension
-.iso                  38;5;124            # Partition images
-.img                  38;5;124            # Partition images
-.bin                  38;5;124            # Partition images
-.nrg                  38;5;124            # Partition images
-.qcow                 38;5;124            # Partition images
-.fvd                  38;5;124            # Partition images
-.sparseimage          38;5;124            # Partition images
-.toast                38;5;124            # Partition images
-.vcd                  38;5;124            # Partition images
-.vdi                  38;5;124            # Partition images
-.vhd                  38;5;124            # Partition images
-.vhdx                 38;5;124            # Partition images
-.vfd                  38;5;124            # Partition images
-.vmdk                 38;5;124            # Partition images
-.swp                  38;5;244            # Temporary files
-.swo                  38;5;244            # Temporary files
-.tmp                  38;5;244            # Temporary files
-.sassc                38;5;244            # Temporary files
-.pacnew               38;5;33             # Undo files
-.un~                  38;5;241            # Undo files
-.orig                 38;5;241            # Undo files
-.BUP                  38;5;241            # Backups
-.bak                  38;5;241            # Backups
-.o                    38;5;241            # *nix Object file (shared libraries, core dumps etc)
-*core                 38;5;241            # Linux user core dump file (from /proc/sys/kernel/core_pattern)
-.mdump                38;5;241            # Mini DuMP crash report
-.rlib                 38;5;241            # Static rust library
-.dll                  38;5;241            # dynamic linked library
-.aria2                38;5;241            # state dumps
-.dump                 38;5;241            # state dumps
-.stackdump            38;5;241            # state dumps
-.zcompdump            38;5;241            # state dumps
-.zwc                  38;5;241            # state dumps
-.part                 38;5;239            # Partial files
-.r[0-9]{0,2}          38;5;239            # Archive segments
-.zx[0-9]{0,2}         38;5;239            # Archive segments
-.z[0-9]{0,2}          38;5;239            # Archive segments
-.pid                  38;5;248            # state files
-.state                38;5;248            # state files
-*lockfile             38;5;248            # state files
-*lock                 38;5;248            # state files
-.err                  38;5;160;1          # error logs
-.error                38;5;160;1          # error logs
-.stderr               38;5;160;1          # error logs
-.pcap                 38;5;29             # tcpdump / network traffic capture
-.cap                  38;5;29             # tcpdump / network traffic capture
-.dmp                  38;5;29             # tcpdump / network traffic capture
+.7z                   38;5;40             # Archive
+.a                    38;5;40             # Archive
+.arj                  38;5;40             # Archive
+.br                   38;5;40             # Archive
+.bz2                  38;5;40             # Archive
+.cpio                 38;5;40             # Archive
+.gz                   38;5;40             # Archive
+.lrz                  38;5;40             # Archive
+.lz                   38;5;40             # Archive
+.lzma                 38;5;40             # Archive
+.lzo                  38;5;40             # Archive
+.rar                  38;5;40             # Archive
+.s7z                  38;5;40             # Archive
+.sz                   38;5;40             # Archive
+.tar                  38;5;40             # Archive
+.tbz                  38;5;40             # Archive
+.tgz                  38;5;40             # Archive
+.warc                 38;5;40             # Archive
+.WARC                 38;5;40             # Archive
+.xz                   38;5;40             # Archive
+.z                    38;5;40             # Archive
+.zip                  38;5;40             # Archive
+.zipx                 38;5;40             # Archive
+.zoo                  38;5;40             # Archive
+.zpaq                 38;5;40             # Archive
+.zst                  38;5;40             # Archive
+.zstd                 38;5;40             # Archive
+.zz                   38;5;40             # Archive
+.apk                  38;5;215            # Package
+.ipa                  38;5;215            # Package
+.deb                  38;5;215            # Package
+.rpm                  38;5;215            # Package
+.jad                  38;5;215            # Package
+.jar                  38;5;215            # Package
+.ear                  38;5;215            # Package
+.war                  38;5;215            # Package
+.cab                  38;5;215            # Package
+.pak                  38;5;215            # Package
+.pk3                  38;5;215            # Package
+.vdf                  38;5;215            # Package
+.vpk                  38;5;215            # Package
+.bsp                  38;5;215            # Package
+.dmg                  38;5;215            # Package
+.crx                  38;5;215            # Package
+.xpi                  38;5;215            # Package
+.iso                  38;5;124            # Disk image
+.img                  38;5;124            # Disk image
+.bin                  38;5;124            # Disk image
+.nrg                  38;5;124            # Disk image
+.qcow                 38;5;124            # Disk image
+.fvd                  38;5;124            # Disk image
+.sparseimage          38;5;124            # Disk image
+.toast                38;5;124            # Disk image
+.vcd                  38;5;124            # Disk image
+.vdi                  38;5;124            # Disk image
+.vhd                  38;5;124            # Disk image
+.vhdx                 38;5;124            # Disk image
+.vfd                  38;5;124            # Disk image
+.vmdk                 38;5;124            # Disk image
+.swp                  38;5;244            # Temp
+.swo                  38;5;244            # Temp
+.tmp                  38;5;244            # Temp
+.sassc                38;5;244            # Temp
+.pacnew               38;5;33             # Temp
+.un~                  38;5;241            # Backup
+.orig                 38;5;241            # Backup
+.BUP                  38;5;241            # Backup
+.bak                  38;5;241            # Backup
+.o                    38;5;241            # Binary object
+*core                 38;5;241            # Binary object
+.mdump                38;5;241            # Binary object
+.rlib                 38;5;241            # Binary object
+.dll                  38;5;241            # Binary object
+.aria2                38;5;241            # Binary object
+.dump                 38;5;241            # Binary object
+.stackdump            38;5;241            # Binary object
+.zcompdump            38;5;241            # Binary object
+.zwc                  38;5;241            # Binary object
+.part                 38;5;239            # Incomplete
+.r[0-9]{0,2}          38;5;239            # Incomplete
+.zx[0-9]{0,2}         38;5;239            # Incomplete
+.z[0-9]{0,2}          38;5;239            # Incomplete
+.pid                  38;5;248            # Runtime
+.state                38;5;248            # Runtime
+*lockfile             38;5;248            # Runtime
+*lock                 38;5;248            # Runtime
+.err                  38;5;160;1          # Error
+.error                38;5;160;1          # Error
+.stderr               38;5;160;1          # Error
+.pcap                 38;5;29             # Capture
+.cap                  38;5;29             # Capture
+.dmp                  38;5;29             # Capture
 .allow                38;5;112            # /etc/hosts
 .deny                 38;5;196            # /etc/hosts
 .service              38;5;45             # systemd
@@ -563,7 +581,7 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .path                 38;5;45             # systemd
 .timer                38;5;45             # systemd
 .snapshot             38;5;45             # systemd
-.lnk                  38;5;39             # windows symlink
+.lnk                  38;5;39             # metadata
 .application          38;5;116            # metadata
 .cue                  38;5;116            # metadata
 .description          38;5;116            # metadata
@@ -577,124 +595,116 @@ STICKY_OTHER_WRITABLE 48;5;235;38;5;139;3 # core
 .torrent              38;5;116            # metadata
 .urlview              38;5;116            # metadata
 .webloc               38;5;116            # metadata
-.asc                  38;5;192;3          # Encrypted data
-.bfe                  38;5;192;3          # Encrypted data
-.enc                  38;5;192;3          # Encrypted data
-.gpg                  38;5;192;3          # Encrypted data
-.signature            38;5;192;3          # Encrypted data
-.sig                  38;5;192;3          # Encrypted data
-.p12                  38;5;192;3          # Encrypted data
-.pem                  38;5;192;3          # Encrypted data
-.pgp                  38;5;192;3          # Encrypted data
-.p7s                  38;5;192;3          # Encrypted data
-*id_dsa               38;5;192;3          # Encrypted data
-*id_rsa               38;5;192;3          # Encrypted data
-*id_ecdsa             38;5;192;3          # Encrypted data
-*id_ed25519           38;5;192;3          # Encrypted data
-.32x                  38;5;213            # Game console emulation
-.cdi                  38;5;213            # Game console emulation
-.fm2                  38;5;213            # Game console emulation
-.rom                  38;5;213            # Game console emulation
-.sav                  38;5;213            # Game console emulation
-.st                   38;5;213            # Game console emulation
-.a00                  38;5;213            # Game console emulation # Atari
-.a52                  38;5;213            # Game console emulation # Atari
-.A64                  38;5;213            # Game console emulation # Atari
-.a64                  38;5;213            # Game console emulation # Atari
-.a78                  38;5;213            # Game console emulation # Atari
-.adf                  38;5;213            # Game console emulation # Atari
-.atr                  38;5;213            # Game console emulation # Atari
-.gb                   38;5;213            # Game console emulation # Nintendo
-.gba                  38;5;213            # Game console emulation # Nintendo
-.gbc                  38;5;213            # Game console emulation # Nintendo
-.gel                  38;5;213            # Game console emulation # Nintendo
-.gg                   38;5;213            # Game console emulation # Nintendo
-.ggl                  38;5;213            # Game console emulation # Nintendo
-.ipk                  38;5;213            # Game console emulation # Nintendo DS Packed Images
-.j64                  38;5;213            # Game console emulation # Nintendo
-.nds                  38;5;213            # Game console emulation # Nintendo
-.nes                  38;5;213            # Game console emulation # Nintendo NES
-.sms                  38;5;213            # Sega
-.8xp                  38;5;121            # Texas Instruments Calculator files
-.8eu                  38;5;121            # Texas Instruments Calculator files
-.82p                  38;5;121            # Texas Instruments Calculator files
-.83p                  38;5;121            # Texas Instruments Calculator files
-.8xe                  38;5;121            # Texas Instruments Calculator files
-.stl                  38;5;216            # 3D printing
-.dwg                  38;5;216            # 3D printing
-.ply                  38;5;216            # 3D printing
-.wrl                  38;5;216            # 3D printing
-.vert                 38;5;136            # SPIR-V shaders
-.comp                 38;5;136            # SPIR-V shaders
-.frag                 38;5;136            # SPIR-V shaders
-.spv                  38;5;217            # SPIR-V compiled shaders
-.wgsl                 38;5;97             # WGSL shaders
-
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# unknown / weirdos
-.xib                  38;5;208
-.iml                  38;5;166            # AppCode files
-
+.asc                  38;5;192;3          # Crypto
+.bfe                  38;5;192;3          # Crypto
+.enc                  38;5;192;3          # Crypto
+.gpg                  38;5;192;3          # Crypto
+.signature            38;5;192;3          # Crypto
+.sig                  38;5;192;3          # Crypto
+.p12                  38;5;192;3          # Crypto
+.pem                  38;5;192;3          # Crypto
+.pgp                  38;5;192;3          # Crypto
+.p7s                  38;5;192;3          # Crypto
+*id_dsa               38;5;192;3          # Crypto
+*id_rsa               38;5;192;3          # Crypto
+*id_ecdsa             38;5;192;3          # Crypto
+*id_ed25519           38;5;192;3          # Crypto
+.32x                  38;5;213            # Gaming
+.cdi                  38;5;213            # Gaming
+.fm2                  38;5;213            # Gaming
+.rom                  38;5;213            # Gaming
+.sav                  38;5;213            # Gaming
+.st                   38;5;213            # Gaming
+.a00                  38;5;213            # Gaming
+.a52                  38;5;213            # Gaming
+.A64                  38;5;213            # Gaming
+.a64                  38;5;213            # Gaming
+.a78                  38;5;213            # Gaming
+.adf                  38;5;213            # Gaming
+.atr                  38;5;213            # Gaming
+.gb                   38;5;213            # Gaming
+.gba                  38;5;213            # Gaming
+.gbc                  38;5;213            # Gaming
+.gel                  38;5;213            # Gaming
+.gg                   38;5;213            # Gaming
+.ggl                  38;5;213            # Gaming
+.ipk                  38;5;213            # Gaming
+.j64                  38;5;213            # Gaming
+.nds                  38;5;213            # Gaming
+.nes                  38;5;213            # Gaming
+.sms                  38;5;213            # Gaming
+.8xp                  38;5;121            # Gaming
+.8eu                  38;5;121            # Gaming
+.82p                  38;5;121            # Gaming
+.83p                  38;5;121            # Gaming
+.8xe                  38;5;121            # Gaming
+.stl                  38;5;216            # 3D
+.dwg                  38;5;216            # 3D
+.ply                  38;5;216            # 3D
+.wrl                  38;5;216            # 3D
+.vert                 38;5;136            # Shader
+.comp                 38;5;136            # Shader
+.frag                 38;5;136            # Shader
+.spv                  38;5;217            # Shader
+.wgsl                 38;5;97             # Shader
+.xib                  38;5;208            # Xcode
+.iml                  38;5;166            # IntelliJ
 .DS_Store             38;5;239            # macOS
 .localized            38;5;239            # macOS
 .CFUserTextEncoding   38;5;239            # macOS
-*CodeResources        38;5;239            # macOS code signing apps
-*PkgInfo              38;5;239            # macOS app bundle id
-.nib                  38;5;57             # macOS UI
-.car                  38;5;57             # macOS asset catalog
-.dylib                38;5;241            # macOS shared lib
-.entitlements         1                   # Xcode files
-.pbxproj              1                   # Xcode files
-.strings              1                   # Xcode files
-.storyboard           38;5;196            # Xcode files
-.xcconfig             1                   # Xcode files
-.xcsettings           1                   # Xcode files
-.xcuserstate          1                   # Xcode files
-.xcworkspacedata      1                   # Xcode files
+*CodeResources        38;5;239            # macOS
+*PkgInfo              38;5;239            # macOS
+.nib                  38;5;57             # macOS
+.car                  38;5;57             # macOS
+.dylib                38;5;241            # macOS
+.entitlements         1                   # macOS
+.pbxproj              1                   # macOS
+.strings              1                   # macOS
+.storyboard           38;5;196            # macOS
+.xcconfig             1                   # macOS
+.xcsettings           1                   # macOS
+.xcuserstate          1                   # macOS
+.xcworkspacedata      1                   # macOS
+.pot                  38;5;7             # etc
+.pcb                  38;5;7             # etc
+.mm                   38;5;7             # etc
+.gbr                  38;5;7             # etc
+.scm                  38;5;7             # etc
+.xcf                  38;5;7             # etc
+.spl                  38;5;7             # etc
+.Rproj                38;5;11            # etc
+.sis                  38;5;7             # etc
+.1p                   38;5;7             # etc
+.3p                   38;5;7             # etc
+.cnc                  38;5;7             # etc
+.def                  38;5;7             # etc
+.ex                   38;5;7             # etc
+.example              38;5;7             # etc
+.feature              38;5;7             # etc
+.ger                  38;5;7             # etc
+.ics                  38;5;7             # etc
+.map                  38;5;7             # etc
+.mf                   38;5;7             # etc
+.mfasl                38;5;7             # etc
+.mi                   38;5;7             # etc
+.mtx                  38;5;7             # etc
+.pc                   38;5;7             # etc
+.pi                   38;5;7             # etc
+.plt                  38;5;7             # etc
+.rdf                  38;5;7             # etc
+.ru                   38;5;7             # etc
+.sch                  38;5;7             # etc
+.sty                  38;5;7             # etc
+.sug                  38;5;7             # etc
+.tdy                  38;5;7             # etc
+.tfm                  38;5;7             # etc
+.tfnt                 38;5;7             # etc
+.tg                   38;5;7             # etc
+.vcard                38;5;7             # etc
+.vcf                  38;5;7             # etc
+.xln                  38;5;7             # etc
 
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# unsorted
-.pot                  38;5;7
-.pcb                  38;5;7
-.mm                   38;5;7
-.gbr                  38;5;7
-.scm                  38;5;7
-.xcf                  38;5;7
-.spl                  38;5;7
-.Rproj                38;5;11
-.sis                  38;5;7
-.1p                   38;5;7
-.3p                   38;5;7
-.cnc                  38;5;7
-.def                  38;5;7
-.ex                   38;5;7
-.example              38;5;7
-.feature              38;5;7
-.ger                  38;5;7
-.ics                  38;5;7              # calendar information
-.map                  38;5;7
-.mf                   38;5;7
-.mfasl                38;5;7
-.mi                   38;5;7
-.mtx                  38;5;7
-.pc                   38;5;7
-.pi                   38;5;7
-.plt                  38;5;7
-.rdf                  38;5;7
-.ru                   38;5;7
-.sch                  38;5;7
-.sty                  38;5;7
-.sug                  38;5;7
-.tdy                  38;5;7
-.tfm                  38;5;7
-.tfnt                 38;5;7
-.tg                   38;5;7
-.vcard                38;5;7              # contact information
-.vcf                  38;5;7              # contact information
-.xln                  38;5;7
-
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# termcap
+TERM Eterm
 TERM ansi
 TERM color-xterm
 TERM con132x25
@@ -711,10 +721,9 @@ TERM cons25
 TERM console
 TERM cygwin
 TERM dtterm
-TERM Eterm
-TERM eterm-color
+TERM dumb
 TERM gnome
-TERM gnome-256color
+TERM hurd
 TERM jfbterm
 TERM konsole
 TERM kterm
@@ -724,21 +733,18 @@ TERM mach-color
 TERM mlterm
 TERM putty
 TERM rxvt
-TERM rxvt-256color
 TERM rxvt-cygwin
 TERM rxvt-cygwin-native
 TERM rxvt-unicode
 TERM rxvt-unicode-256color
-TERM rxvt-unicode256
 TERM screen
 TERM screen-256color
 TERM screen-256color-bce
 TERM screen-bce
 TERM screen-w
 TERM screen.linux
-TERM screen.rxvt
+TERM st
 TERM terminator
-TERM tmux-256color
 TERM vt100
 TERM xterm
 TERM xterm-16color

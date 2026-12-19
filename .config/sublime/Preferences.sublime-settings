@@ -1,19 +1,28 @@
 // Settings in here override those in "Default/Preferences.sublime-settings",
 // and are overridden in turn by syntax-specific settings.
 {
-
-
 	// Mac only. Controls use of macOS tabs in 10.12 and newer. Each native tab
 	// contains an entire project, thus allowing multiple projects in a single
 	// window. Valid values are "system", "preferred" and "disabled".
 	"native_tabs": "preferred",
 
 	"create_window_at_startup": false,
-
 	"open_files_in_new_window": "never",
 
-	
+	// Editor appearance & font (matches Ghostty)
+	"font_face": "JetBrainsMono Nerd Font Mono",
+	"font_size": 13,
+	"highlight_line": true,
+	"highlight_modified_tabs": true,
+	"scroll_past_end": 0.5,
+
+	// Status bar & file hygiene
+	"show_encoding": true,
+	"show_line_endings": true,
+	"ensure_newline_at_eof_on_save": true,
+	"trim_trailing_white_space_on_save": "not_on_caret",
+
 	"ignored_packages":
 	[
-	],
+	]
 }

@@ -12,11 +12,11 @@
   d = diff
 
   # Branches
-  b = for-each-ref --sort=committerdate refs/heads/ --format='%(HEAD) %(color:cyan)%(refname:short)%(color:reset) - %(color:yellow)%(objectname:short)%(color:reset) - %(contents:subject) - %(color:red)%(authorname) %(color:reset)(%(color:green)%(committerdate:relative)%(color:reset))'
+  b = !\"$HOME/bin/git-branch-clickable.sh\"
   b-not-pushed = log --branches --not --remotes --simplify-by-decoration --decorate --oneline --grep='auto commit at' --invert-grep
   
   # Log
-  l = log --pretty=pretty-short --date=format:'%a %m-%d-%y %H:%M' --decorate -20 --no-merges
+  l = !\"$HOME/bin/git-log-clickable.sh\"
   lm = log --pretty=pretty-short --date=format:'%a %m-%d-%y %H:%M' --decorate -20
   la = log --pretty=pretty-short --date=format:'%a %m-%d-%y %H:%M' --decorate
   l-graph = log --pretty=pretty-short --date=format:'%a %m-%d-%y %H:%M' --decorate --graph
@@ -38,21 +38,22 @@
   list-files-in-commit-1 = diff-tree --no-commit-id --name-only -r
 
   # List remotes and branches/tags by commit
-  list-remotes = "!git config -l | grep remote.*url | tail -n +2"
-  list-branch-by-commit-1 = "!f() { git branch -a --contains $1; }; f"
-  list-tags-by-commit-1 = "!f() { git describe --always --contains $1; }; f"
+  list-remotes = remote -v
+  list-branch-by-commit-1 = "!f() { git branch -a --contains \"$1\"; }; f"
+  list-tags-by-commit-1 = "!f() { git describe --always --contains \"$1\"; }; f"
 
   # List commits
   list-commit-for-file-1 = log --full-history --follow --stat
-  list-commit-by-source-code-1 = "!f() { git log --pretty=pretty-short --decorate --date=short -S$1; }; f"
-  list-commit-by-commit-message-1 = "!f() { git log --pretty=pretty-short --decorate --date=short --grep=$1; }; f"
+  list-commit-by-source-code-1 = "!f() { git log --pretty=pretty-short --decorate --date=short -S\"$1\"; }; f"
+  list-commit-by-commit-message-1 = "!f() { git log --pretty=pretty-short --decorate --date=short --grep=\"$1\"; }; f"
+  tags = !\"$HOME/bin/git-tags-clickable.sh\"
 
 [branch]
   # When branching off a remote branch, automatically set up tracking.
   autosetupmerge = true
 
 [color]
-  ui = always
+  ui = auto
 
 [color "diff"]
   meta = yellow bold
@@ -90,6 +91,8 @@
 
 [delta]
   navigate = true # use n and N to move between diff sections
+  hyperlinks = true
+  line-numbers = true
   true-color = always
   file-style = bold yellow ul
   file-decoration-style = yellow ol ul
@@ -102,28 +105,29 @@
   conflictstyle = zdiff3 # for delta
 
 [help]
-  # Automatically correct and execute mistyped commands
-  autocorrect = 1
+  # Prompt before executing mistyped commands
+  autocorrect = prompt
 
 [format]
-  pretty = format:%C(yellow)%h%Creset %C(cyan)%ad %Cred%<(10,trunc)%an %Creset%<(70,trunc)%s %Creset
+  pretty = format:%C(yellow)%h%Creset %C(cyan)%ad %Cred%<(10,trunc)%an %Creset%<(70,trunc)%s%C(auto)%d%Creset
 
 [pretty]
-  pretty-short = format:%C(yellow)%h%Creset %C(cyan)%ad %Cred%<(10,trunc)%an %Creset%<(70,trunc)%s %Creset
+  pretty-short = format:%C(yellow)%h%Creset %C(cyan)%ad %Cred%<(10,trunc)%an %Creset%<(70,trunc)%s%C(auto)%d%Creset
 
 [include]
   path = ~/.gitconfig.local
 
 [merge]
-  tool = intellij
+  tool = nvimdiff
   stat = true
 
-[mergetool "intellij"]
-  cmd = '/Applications/IntelliJ IDEA.app/Contents/macOS/idea' merge $(cd $(dirname "$LOCAL") && pwd)/$(basename "$LOCAL") $(cd $(dirname "$REMOTE") && pwd)/$(basename "$REMOTE") $(cd $(dirname "$BASE") && pwd)/$(basename "$BASE") $(cd $(dirname "$MERGED") && pwd)/$(basename "$MERGED")
-  trustExitCode = true
+[mergetool "nvimdiff"]
+  cmd = nvim -d "$LOCAL" "$MERGED" "$REMOTE" -S "$HOME/.config/nvim/git-merge.vim"
+  trustExitCode = false
 
 [mergetool]
   keepBackup = false
+  prompt = false
 
 [init]
   defaultBranch = main

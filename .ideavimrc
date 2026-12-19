@@ -20,6 +20,8 @@
 " Integrate with system clipboard
 set clipboard=unnamedplus,unnamed
 
+let mapleader = ","
+
 " reload
 nnoremap <leader>z :source ~/.ideavimrc<cr>
 
@@ -117,7 +119,7 @@ nnoremap <leader>rd :action Debug<CR>
 nnoremap <leader><leader> :action SearchEverywhere<CR>
 
 " Maximize/restore editor (like zoom in tmux)
-nnoremap <leader>z :action ToggleDistractionFreeMode<CR>
+nnoremap <leader>zd :action ToggleDistractionFreeMode<CR>
 
 " disable visual mode delete
 " vnoremap <BS> d

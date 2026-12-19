@@ -1,0 +1,12 @@
+auto_sync = false
+search_mode = "fuzzy"
+workspaces = false
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "global"
+style = "compact"
+enter_accept = false
+inline_height = 20
+show_preview = true
+exit_mode = "return-query"
+secrets_filter = true
+ctrl_n_shortcuts = true
